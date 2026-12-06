@@ -4,6 +4,7 @@ import json
 import uuid
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 import aiosqlite
 
@@ -24,7 +25,7 @@ def _json_dumps(obj) -> str | None:
     return json.dumps(obj)
 
 
-def _json_loads(s) -> any | None:
+def _json_loads(s) -> Any | None:
     if s is None:
         return None
     if isinstance(s, (dict, list)):
